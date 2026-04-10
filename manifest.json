@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Shopify HTML Replacer",
+  "version": "1.0.0",
+  "description": "Shopify 테마 에디터에서 'Show HTML' 클릭 후 cm-editor의 HTML을 as-is/to-be로 치환하고 미리보기를 여는 익스텐션",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Shopify HTML Replacer"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "clipboardRead"],
+  "host_permissions": [
+    "https://*.myshopify.com/*",
+    "https://admin.shopify.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js", "injected_scroll.js"],
+      "matches": ["https://*.myshopify.com/*", "https://admin.shopify.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.myshopify.com/*",
+        "https://admin.shopify.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
+

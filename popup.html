@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shopify HTML Replacer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>HTML 치환</h1>
+
+      <label for="asIs">as-is 코드 (선택)</label>
+      <textarea id="asIs" placeholder="현재 에디터 내용 중 치환 대상 일부 또는 전체"></textarea>
+
+      <label for="toBe">to-be 코드</label>
+      <textarea id="toBe" placeholder="바꿀 HTML 전체 또는 일부" required></textarea>
+
+      <div class="actions">
+        <label class="toggle">
+          <input type="checkbox" id="autoPreview" checked />
+          <span>치환 후 미리보기 열기</span>
+        </label>
+        <button id="applyBtn">적용</button>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+  </html>
+
